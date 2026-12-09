@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OLLIN 360: un sensor barato para medir cómo vibra el suelo</title>
+<title>OLLIN 360: un sensor económico para medir cómo vibra el suelo</title>
 <meta name="description" content="OLLIN 360 es un proyecto de Física y Desarrollo Tecnológico: un sensor con ESP32 y acelerómetro para medir vibraciones y, a futuro, aportar datos a un gemelo digital sísmico de la Ciudad de México.">
 <meta property="og:title" content="OLLIN 360">
-<meta property="og:description" content="Un sensor barato para medir cómo vibra el suelo de la Ciudad de México.">
+<meta property="og:description" content="Un sensor económico para medir cómo vibra el suelo de la Ciudad de México.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -158,6 +158,10 @@ ol.tests b{font-family:var(--head);font-weight:700}
 .legend .sw.ring{border-color:var(--pen);border-radius:50%;background:none}
 .fig-wide{max-width:none}
 
+.videofig{margin:1.2rem 0 0}
+.videofig video{display:block;width:100%;max-width:960px;height:auto;aspect-ratio:16/9;border:1px solid var(--line);border-radius:6px;background:var(--tint)}
+.mail{font-family:var(--head);font-weight:700;font-size:clamp(1.2rem,3.4vw,1.6rem);overflow-wrap:anywhere}
+.mail a{color:var(--trace)}
 /* flow diagram */
 .flow{margin:2rem 0 0;display:grid;gap:0}
 .flow .row{display:grid;gap:.9rem}
@@ -217,12 +221,14 @@ footer p{margin:0 0 .5rem;max-width:70ch}
   <div class="wrap">
     <strong>OLLIN 360</strong>
     <nav aria-label="Secciones">
+      <a href="#video">Video</a>
       <a href="#idea">La idea</a>
       <a href="#sensor">El sensor</a>
       <a href="#pruebas">Las pruebas</a>
       <a href="#gemelo">Gemelo digital</a>
       <a href="#parecidos">Proyectos parecidos</a>
       <a href="#calendario">Calendario</a>
+      <a href="#contacto">Contacto</a>
     </nav>
   </div>
 </div>
@@ -231,7 +237,7 @@ footer p{margin:0 0 .5rem;max-width:70ch}
   <div class="wrap">
     <p class="status">En desarrollo: primera etapa</p>
     <h1>OLLIN 360</h1>
-    <p class="lead"><span>Un sensor barato para medir cómo vibra el suelo de la Ciudad de México.</span></p>
+    <p class="lead"><span>Un sensor económico para medir cómo vibra el suelo de la Ciudad de México.</span></p>
     <div class="trace-box">
       <canvas id="trace" role="img" aria-label="Línea que imita el registro de un sismógrafo. Se agita cuando la tocas o mueves el cursor sobre ella."></canvas>
       <p class="trace-hint">Mueve el cursor o el dedo sobre la línea para sacudirla.</p>
@@ -241,16 +247,32 @@ footer p{margin:0 0 .5rem;max-width:70ch}
 
 <main>
 
+<section id="video">
+  <div class="wrap grid">
+    <h2>El proyecto en video</h2>
+    <div class="prose" style="max-width:none">
+      <p style="max-width:66ch">Si prefieres verlo y escucharlo, aquí lo explico en menos de un minuto y medio. El video tiene voz y subtítulos.</p>
+      <figure class="fig videofig">
+        <video controls playsinline preload="metadata" poster="poster.jpg" aria-label="Video que explica el proyecto OLLIN 360">
+          <source src="ollin360.mp4" type="video/mp4">
+          Tu navegador no puede reproducir el video. <a href="ollin360.mp4">Descárgalo aquí</a>.
+        </video>
+        <figcaption>OLLIN 360 en 1 minuto 21 segundos: el problema, el sensor, las pruebas y la meta a futuro.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section id="idea">
   <div class="wrap grid">
     <h2>La idea</h2>
     <div class="prose">
       <p class="big">Un temblor no se siente igual en todos los lugares de la misma ciudad. Quiero medir por qué.</p>
       <p>Vivo en la Ciudad de México y desde chiquita escucho la alerta sísmica. Siempre me llamó la atención que el movimiento cambia de un lugar a otro. Creo que depende del tipo de suelo, de los edificios y de otras cosas.</p>
-      <p>Ya existen sistemas especializados que registran los sismos. Yo quiero probar algo más sencillo y barato, que se pueda construir con poco dinero, para medir vibraciones y entender la Física que hay detrás. <em>Ollin</em> significa «movimiento» en náhuatl.</p>
+      <p>Ya existen sistemas especializados que registran los sismos. Yo quiero probar algo más sencillo y económico, que se pueda construir con poco dinero, para medir vibraciones y entender la Física que hay detrás. <em>Ollin</em> significa «movimiento» en náhuatl.</p>
       <figure class="fig "><svg class="il" viewBox="0 0 640 330" role="img" aria-label="Corte del suelo: a la izquierda suelo firme con un edificio y una línea de registro pequeña; a la derecha el suelo blando del antiguo lago con un edificio más alto que se sacude y una línea de registro grande"><defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" class="dot"/><circle cx="10" cy="10" r="1.7" class="dot"/></pattern></defs><path d="M0 200 L290 200 C310 262 350 272 400 272 L560 272 C612 272 626 238 640 200 L640 330 L0 330 Z" class="o f-tint"/><path d="M290 200 C310 262 350 272 400 272 L560 272 C612 272 626 238 640 200 Z" class="f-paper"/><path d="M290 200 C310 262 350 272 400 272 L560 272 C612 272 626 238 640 200 Z" fill="url(#dots)"/><path d="M290 200 C310 262 350 272 400 272 L560 272 C612 272 626 238 640 200 Z" class="o"/><path d="M0 200 H640" class="o"/><circle cx="-30" cy="340" r="110" class="wave"/><circle cx="-30" cy="340" r="190" class="wave"/><circle cx="-30" cy="340" r="270" class="wave"/><circle cx="-30" cy="340" r="350" class="wave"/><circle cx="-30" cy="340" r="430" class="wave"/><path d="M40 36 H290 M360 36 H620" class="s"/><polyline points="50,36.4 56,35.2 62,33.8 68,38.7 74,38.0 80,34.9 86,37.4 92,41.5 98,31.9 104,37.2 110,32.5 116,40.4 122,36.6 128,40.3 134,30.5 140,34.3 146,33.9 152,39.0 158,35.5 164,34.8 170,32.0 176,36.5 182,33.8 188,38.3 194,37.3 200,34.4 206,40.8 212,34.7 218,40.2 224,33.6 230,37.7 236,32.9 242,40.7 248,31.0 254,40.7 260,35.5 266,39.0 272,31.3 278,36.3" class="t"/><polyline points="370,51.2 376,34.7 382,39.3 388,15.6 394,54.5 400,17.5 406,44.4 412,24.0 418,37.4 424,16.8 430,34.1 436,20.4 442,53.6 448,20.6 454,45.4 460,33.1 466,51.6 472,36.7 478,33.4 484,21.0 490,36.0 496,31.2 502,46.5 508,40.1 514,34.8 520,45.4 526,27.6 532,45.3 538,24.2 544,52.2 550,15.6 556,38.7 562,33.1 568,52.9 574,13.0 580,45.4 586,29.4 592,35.3 598,38.2 604,51.8 610,43.5" class="t"/><text x="165" y="84" text-anchor="middle">Suelo firme</text><text x="490" y="84" text-anchor="middle">Suelo blando</text><rect x="120" y="140" width="56" height="60" class="o f-paper"/><rect x="130.7" y="150.0" width="12" height="10" class="s"/><rect x="153.3" y="150.0" width="12" height="10" class="s"/><rect x="130.7" y="170.0" width="12" height="10" class="s"/><rect x="153.3" y="170.0" width="12" height="10" class="s"/><rect x="440" y="100" width="60" height="100" class="o f-paper"/><rect x="452.0" y="110.0" width="12" height="10" class="s"/><rect x="476.0" y="110.0" width="12" height="10" class="s"/><rect x="452.0" y="130.0" width="12" height="10" class="s"/><rect x="476.0" y="130.0" width="12" height="10" class="s"/><rect x="452.0" y="150.0" width="12" height="10" class="s"/><rect x="476.0" y="150.0" width="12" height="10" class="s"/><rect x="452.0" y="170.0" width="12" height="10" class="s"/><rect x="476.0" y="170.0" width="12" height="10" class="s"/><path d="M426 130.0 q-8 14 0 28" class="shk"/><path d="M418 146.0 q-8 14 0 28" class="shk"/><path d="M514 130.0 q8 14 0 28" class="shk"/><path d="M522 146.0 q8 14 0 28" class="shk"/></svg><figcaption>Esquema simplificado y fuera de escala. Un mismo sismo puede moverse más, y por más tiempo, en el suelo blando del antiguo lago que en suelo firme.</figcaption></figure>
       <h3 style="font-size:1.25rem;margin:1.8em 0 .5em">La pregunta</h3>
-      <p>¿Qué tan bien puede medir vibraciones un acelerómetro barato con un ESP32, y cómo cambia lo que mide según cómo se sujeta y en qué lugar de la ciudad se coloca?</p>
+      <p>¿Qué tan bien puede medir vibraciones un acelerómetro económico con un ESP32, y cómo cambia lo que mide según cómo se sujeta y en qué lugar de la ciudad se coloca?</p>
       <div class="note">
         <p><strong>Lo que OLLIN 360 no es.</strong> No reemplaza a la alerta sísmica oficial ni predice temblores. Es un proyecto para aprender y experimentar. Todavía no tiene resultados: esta página se irá llenando conforme avance.</p>
       </div>
@@ -292,7 +314,7 @@ footer p{margin:0 0 .5rem;max-width:70ch}
         <li><div><b>Lecturas por segundo.</b> Decido cuántas necesito y explico por qué: los movimientos de los sismos son sobre todo de frecuencias bajas.</div></li>
         <li><div><b>Distintos lugares.</b> Pongo dos o tres sensores en sitios con suelo distinto y comparo lo que registran con vibraciones de todos los días, como el tráfico.</div></li>
       </ol>
-      <p style="margin-top:1.2em">Un acelerómetro barato no es lo mismo que un sismómetro profesional. Anotar sus límites también es parte de los resultados.</p>
+      <p style="margin-top:1.2em">Un acelerómetro económico no es lo mismo que un sismómetro profesional. Anotar sus límites también es parte de los resultados.</p>
     </div>
   </div>
 </section>
@@ -348,7 +370,7 @@ footer p{margin:0 0 .5rem;max-width:70ch}
         <table>
           <thead><tr><th scope="col">Proyecto</th><th scope="col">Qué hace</th><th scope="col">En qué me quiero diferenciar</th></tr></thead>
           <tbody>
-            <tr><th scope="row"><a href="https://www.usgs.gov/publications/rapid-earthquake-characterization-using-mems-accelerometers-and-volunteer-hosts">Quake-Catcher Network</a></th><td data-label="Qué hace">Red de voluntarios con acelerómetros baratos conectados a sus computadoras.</td><td data-label="En qué me quiero diferenciar">No solo quiero detectar movimiento: voy a medir qué tan bien mide mi sensor.</td></tr>
+            <tr><th scope="row"><a href="https://www.usgs.gov/publications/rapid-earthquake-characterization-using-mems-accelerometers-and-volunteer-hosts">Quake-Catcher Network</a></th><td data-label="Qué hace">Red de voluntarios con acelerómetros económicos conectados a sus computadoras.</td><td data-label="En qué me quiero diferenciar">No solo quiero detectar movimiento: voy a medir qué tan bien mide mi sensor.</td></tr>
             <tr><th scope="row"><a href="https://arxiv.org/pdf/1904.09755">MyShake</a> (UC Berkeley)</th><td data-label="Qué hace">Usa los acelerómetros de los celulares como red sísmica, con una red neuronal para separar sismos de movimientos de todos los días.</td><td data-label="En qué me quiero diferenciar">Uso un sensor propio y fijo, donde puedo controlar cómo se sujeta y qué vibración recibe.</td></tr>
             <tr><th scope="row"><a href="https://coniferconifer.github.io/ESP32-seismometer">Sismómetros caseros con ESP32</a></th><td data-label="Qué hace">Leen un acelerómetro y estiman la intensidad. Su autor aclara que no garantiza la precisión.</td><td data-label="En qué me quiero diferenciar">Voy a calibrar, medir el ruido y probar con frecuencias conocidas, y a contar qué tan confiable resulta.</td></tr>
             <tr><th scope="row"><a href="https://doaj.org/article/fc309ec500ec4ac0bae69ceef6740823">Gemelo digital de una ciudad con sismos</a> (investigación, 2023)</th><td data-label="Qué hace">Modelo 3D de una ciudad con datos de sensores que simula la respuesta de los edificios.</td><td data-label="En qué me quiero diferenciar">Es trabajo de un grupo de investigación. Yo solo hago la primera pieza: el sensor.</td></tr>
@@ -371,6 +393,17 @@ footer p{margin:0 0 .5rem;max-width:70ch}
         <li><time>1 y 5 de marzo de 2027</time><span>Registro del proyecto y envío del trabajo escrito.</span></li>
         <li><time>23 y 24 de abril de 2027</time><span>Feria presencial en el Centro de Exposiciones y Congresos de CU.</span></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap grid">
+    <h2>Contacto</h2>
+    <div class="prose">
+      <p class="big">¿Tienes preguntas, ideas o quieres ayudar con el proyecto? Escríbenos.</p>
+      <p>Cualquier comentario es bienvenido: dudas sobre cómo funciona el sensor, sugerencias para las pruebas o ganas de colaborar.</p>
+      <p class="mail" id="mail-line"><noscript>Activa JavaScript en tu navegador para ver el correo de contacto.</noscript></p>
     </div>
   </div>
 </section>
@@ -472,6 +505,20 @@ footer p{margin:0 0 .5rem;max-width:70ch}
 
   if(reduce){ still(); }
   else { energy=0.85; start(); }   // one tremor when the page opens, then it settles
+})();
+</script>
+<script>
+// The e-mail address is put together here so simple bots that only read the HTML do not collect it.
+(function(){
+  var el=document.getElementById('mail-line');
+  if(!el) return;
+  var u=['atzin','molina','soliman'].join(''), d=['gmail','com'].join('.');
+  var addr=u+'@'+d;
+  var a=document.createElement('a');
+  a.href='mailto:'+addr+'?subject='+encodeURIComponent('Sobre OLLIN 360');
+  a.textContent=addr;
+  el.textContent='';
+  el.appendChild(a);
 })();
 </script>
 </body>
